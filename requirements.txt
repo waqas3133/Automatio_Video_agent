@@ -1,0 +1,12 @@
+requests
+pyyaml
+python-dotenv
+pydub
+tqdm
+psutil
+imageio-ffmpeg
+fastapi
+uvicorn
+google-genai
+huggingface_hub
+edge-tts

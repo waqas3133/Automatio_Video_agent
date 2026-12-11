@@ -1,0 +1,61 @@
+channel:
+  name: "Uncovered Power"
+  video_length_minutes: 11
+  # Rough initial estimate for script ingestion/generation;
+  # fine duration control (11-12 min) is achieved dynamically via the TTS rate parameter.
+  words_per_minute: 137
+
+llm:
+  provider: "groq"
+  api_key_env: "GROQ_API_KEY"
+  model: "openai/gpt-oss-120b"
+  gemini_api_key_env: "GEMINI_API_KEY"
+  gemini_model: "gemini-3.6-flash"
+
+tts:
+  provider: "edge_tts"
+  voice_id: "en-US-ChristopherNeural"  # Authoritative Male Documentary Narrator (Reliable, Authority)
+  voice_style: "en-US-ChristopherNeural"
+  rate: "+0%"
+  max_chunk_chars: 5000
+
+images:
+  provider: "agnes"
+  api_key_env: "AGNES_API_KEY"
+  model: "agnes-image-2.1-flash"
+  images_per_video: 100
+  resolution: "1024x576"
+  style_suffix: "sepia photograph, 1900s documentary style, film grain, dramatic lighting, high detail"
+
+pacing:
+  target_avg_seconds_per_image: 7.0  # Target average pacing in seconds per image for dynamic count
+  min_images: 20                     # Minimum image clamp for short scripts
+  max_images: 220                    # Maximum image clamp for 20+ min long-form scripts
+  start_end_ratio: 3.5  # Ratio between last image duration (slower) and first image duration (faster hook)
+  zoom_out_frequency: 4  # Introduce zoom-out every 4th clip (default is zoom-in)
+  min_duration_for_zoom_out: 5.0  # Only permit zoom-out on clips >= 5.0s to avoid fast zig-zag
+
+
+
+captions:
+  provider: "groq_whisper"
+  api_key_env: "GROQ_API_KEY"
+  model: "whisper-large-v3-turbo"
+  font: "Montserrat"
+  font_size: 32
+  active_word_color: "#FFD700"    # Gold highlight for spoken word
+  inactive_word_color: "#FFFFFF"  # White for inactive words
+  outline_color: "#000000"        # Black outline for readability
+  outline_width: 3.0
+  shadow_depth: 1.5
+  words_per_group: 4              # 3-5 words visible at once
+  margin_vertical: 65             # Distance from bottom (720p base)
+
+
+video:
+  fps: 24
+  ffmpeg_preset: "veryfast"
+  output_resolution: "1280x720"
+  zoom_intensity: 1.15
+  background_music_volume: 0.08
+

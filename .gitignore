@@ -1,0 +1,37 @@
+# Environment Variables & Secrets (CRITICAL: Never commit .env)
+.env
+.env*.local
+
+# Output Video & Asset Directory (retain directory via .gitkeep)
+output/*
+!output/.gitkeep
+
+# Voice Previews Cache (retain directory via .gitkeep)
+static/voice_previews/*
+!static/voice_previews/.gitkeep
+
+# Python Cache & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Temporary, Scratch, and Log Files
+*.tmp
+*.part*
+*.log
+start.txt
+scratch/
+test_isolated_pass1.part2.tmp
+
+# IDE / System Artifacts
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
